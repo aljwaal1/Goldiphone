@@ -7,3 +7,6 @@ body[data-theme="light"] { color-scheme:light; }
 .explapp-shell .actions button { min-inline-size:44px;min-block-size:44px; }
 .ios-trial-badge { font-size:.8rem;font-weight:650 }
 #goldIosUpdate:not([hidden]) { margin:.5rem 0; }
+.explapp-shell .wrap{width:100%;max-width:680px;min-width:0}
+.explapp-shell .card,.explapp-shell .chartBox,.explapp-shell .tableWrap{min-width:0;max-width:100%}
+.explapp-shell #chart{max-width:100%}
