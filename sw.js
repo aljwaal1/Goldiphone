@@ -1,8 +1,8 @@
 'use strict';
 const PREFIX='market-pulse-v';
-const CACHE_NAME=PREFIX+'7-gold-local';
+const CACHE_NAME=PREFIX+'8-source-freshness';
 const scoped=path=>new URL(path,self.registration.scope).href;
-const CORE=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','gold-calculator.js'];
+const CORE=['index.html','manifest.webmanifest','icon-192.png','icon-512.png','gold-calculator.js','market-freshness.js'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE.map(path=>new Request(scoped(path),{cache:'reload'})))).then(()=>self.skipWaiting()));
 });
