@@ -1,0 +1,40 @@
+{
+  "name": "مؤشر الأسواق · تجربة الآيفون",
+  "short_name": "الأسواق · تجربة",
+  "description": "أسعار الذهب والفضة والبيتكوين والعملات الخليجية والدينار الأردني مع تحليل تاريخي ومقارنات زمنية",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090A13",
+  "theme_color": "#090A13",
+  "dir": "rtl",
+  "lang": "ar",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./explapp-gold-ios-trial"
+}
