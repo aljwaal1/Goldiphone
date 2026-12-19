@@ -45,7 +45,7 @@ test('stages the iOS PWA and serves its exact local assets under a subpath', asy
   assert.equal((await fetch(new URL('../', start))).status, 404);
 
   const worker = fs.readFileSync(path.join(dest, 'sw.js'), 'utf8');
-  assert.match(worker, /v2-ios-portfolio/);
+  assert.match(worker, /v3-ios-portfolio-edit/);
   assert.match(html, /id="gold-pf"/);
   const cacheArray = worker.match(/const (?:CORE|ASSETS)\s*=\s*(?:new Set\()?\[([^\]]*)\]/);
   assert.ok(cacheArray, 'precached assets can be enumerated');

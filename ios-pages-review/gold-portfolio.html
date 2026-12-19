@@ -4,12 +4,12 @@
 <div class="gold-calc-fields">
 <label>عملة الشراء والتقييم<select id="gold-pf-currency"><option>JOD</option><option>USD</option><option>SAR</option><option>AED</option><option>QAR</option><option>KWD</option><option>BHD</option><option>OMR</option><option>EUR</option><option>GBP</option></select></label>
 <label>سعر أونصة الذهب الخالص يدويًا<input id="gold-pf-quote" inputmode="decimal" maxlength="20" dir="ltr"></label></div>
-<form id="gold-pf-form"><div class="gold-calc-fields">
+<form id="gold-pf-form" aria-describedby="gold-pf-mode"><p id="gold-pf-mode">أضف قطعة جديدة، أو عدّل قطعة من القائمة أدناه.</p><div class="gold-calc-fields">
 <label>اسم القطعة<input id="gold-pf-label" required maxlength="60"></label>
 <label>وزن الذهب بالغرام<input id="gold-pf-grams" required inputmode="decimal" maxlength="20" dir="ltr"></label>
 <label>العيار<select id="gold-pf-karat"><option>24</option><option>22</option><option selected>21</option><option>18</option><option>14</option><option>10</option><option>9</option></select></label>
 <label>تكلفة الشراء الإجمالية<input id="gold-pf-cost" required inputmode="decimal" maxlength="20" dir="ltr"></label>
-</div><button class="btn soft" type="submit">إضافة إلى المحفظة</button></form>
+</div><div class="gold-pf-actions"><button id="gold-pf-submit" class="btn soft" type="submit">إضافة إلى المحفظة</button><button id="gold-pf-cancel" class="btn soft" type="button" hidden>إلغاء التعديل</button></div></form>
 <p id="gold-pf-notice" role="status"></p>
 <ul id="gold-pf-items" aria-label="القطع المحفوظة"></ul>
 <output id="gold-pf-total" aria-live="polite"></output>

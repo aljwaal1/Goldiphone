@@ -25,3 +25,13 @@ test('rejects malformed monetary inputs and shows no percentage with zero cost',
    assert.equal(normalizeHolding({...args,...changed}),null);
 });
 
+
+test('corrects an existing holding in place without rewriting other assets',async()=>{
+ const {updateExistingHolding}=await import('./gold-portfolio.mjs');
+ const a = normalizeHolding({id:'a',label:'ذهب',grams:10,karat:21,cost:900,currency:'JOD'});
+ const b = {...a,id:'b',label:'أخرى'};
+ assert.deepEqual(updateExistingHolding([a,b],a,{...a,cost:950}),[{...a,cost:950},b]);
+ assert.throws(()=>updateExistingHolding([{...a,grams:12},b],a,{...a,cost:950}),/stale/);
+ assert.throws(()=>updateExistingHolding([b],a,{...a,cost:950}),/stale/);
+ assert.throws(()=>updateExistingHolding([a],a,{...a,currency:'USD'}),/invalid/);
+});

@@ -54,7 +54,7 @@ function stage(target) {
     patch('index.html','<div class="footer">',fragment+'<div class="footer">');
     patch('index.html','</head>','<link rel="stylesheet" href="./gold-portfolio.css"></head>');
     patch('index.html','</body>','<script type="module" src="./gold-portfolio.mjs"></script></body>');
-    patch('sw.js',"const VERSION = 'v1-ios-foundation';","const VERSION = 'v2-ios-portfolio';");
+    patch('sw.js',"const VERSION = 'v1-ios-foundation';","const VERSION = 'v3-ios-portfolio-edit';");
     patch('sw.js',"new Set(['index.html'","new Set(['gold-portfolio.css','gold-portfolio.mjs','index.html'");
   fs.writeFileSync(path.join(destination, '.nojekyll'), '', { flag: 'wx' });
   } catch (error) {

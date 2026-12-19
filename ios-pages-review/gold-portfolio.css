@@ -1,2 +1,8 @@
 #gold-pf{margin-block:12px}#gold-pf p{overflow-wrap:anywhere}#gold-pf ul{padding-inline-start:0;list-style:none}#gold-pf li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;overflow-wrap:anywhere}#gold-pf li button,#gold-pf form button{min-block-size:44px;min-inline-size:56px;border:1px solid var(--line);border-radius:10px;color:inherit;background:transparent;padding:6px 12px;cursor:pointer}#gold-pf li span{min-width:0}#gold-pf output{display:block;font-weight:650;line-height:1.8}
 
+#gold-pf .gold-pf-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#gold-pf li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;border-block-end:1px solid var(--line);padding-block:10px}
+#gold-pf-form{padding-block:8px;border-block-end:1px solid var(--line)}
+#gold-pf-form [hidden]{display:none}
+#gold-pf-mode,#gold-pf-status{line-height:1.55}
+@media(max-width:360px){#gold-pf li{grid-template-columns:minmax(0,1fr)}}
