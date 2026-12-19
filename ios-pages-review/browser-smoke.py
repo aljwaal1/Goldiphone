@@ -29,7 +29,7 @@ with TemporaryDirectory(prefix="gold-iphone-") as tmp:
                 page.locator("#gold-pf-grams").fill("10")
                 page.locator("#gold-pf-karat").select_option("24")
                 page.locator("#gold-pf-cost").fill("900")
-                page.locator("#gold-pf-form button").click()
+                page.locator("#gold-pf-submit").click()
                 page.locator("#gold-pf-quote").fill("3110.34768")
                 expect(page.locator("#gold-pf-total")).to_contain_text("1,000.000")
                 expect(page.locator("#gold-pf-total")).to_contain_text("100.000")
