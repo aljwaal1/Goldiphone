@@ -44,7 +44,9 @@ test('stages the iOS PWA and serves its exact local assets under a subpath', asy
   assert.match(html, /rel="manifest"/);
   assert.equal((await fetch(new URL('../', start))).status, 404);
 
-  const worker = fs.readFileSync(path.join(source, 'sw.js'), 'utf8');
+  const worker = fs.readFileSync(path.join(dest, 'sw.js'), 'utf8');
+  assert.match(worker, /v2-ios-portfolio/);
+  assert.match(html, /id="gold-pf"/);
   const cacheArray = worker.match(/const (?:CORE|ASSETS)\s*=\s*(?:new Set\()?\[([^\]]*)\]/);
   assert.ok(cacheArray, 'precached assets can be enumerated');
   const cached = [...cacheArray[1].matchAll(/['"]([^'"]+)['"]/g)].map(match => match[1]);
@@ -57,7 +59,10 @@ test('stages the iOS PWA and serves its exact local assets under a subpath', asy
   for (const local of new Set([...required, ...cached, ...manifest.icons.map(icon => icon.src), 'sw.js'])) {
     const res = await fetch(new URL(local, start));
     assert.equal(res.status, 200, local);
-    assert.deepEqual(Buffer.from(await res.arrayBuffer()), fs.readFileSync(path.join(source, local)), local);
+    const returned = Buffer.from(await res.arrayBuffer());
+    assert.deepEqual(returned, fs.readFileSync(path.join(dest, local)), local);
+    if (!local.startsWith('gold-portfolio.') && local !== 'index.html' && local !== 'sw.js')
+      assert.deepEqual(returned, fs.readFileSync(path.join(source, local)), local);
   }
   for (const local of forbidden) assert.equal((await fetch(new URL(local, start))).status, 404, local);
 });
@@ -74,3 +79,4 @@ test('does not overwrite an existing folder or write inside the source checkout'
   assert.notEqual(stage(inside).status, 0);
   assert.equal(fs.existsSync(inside), false);
 });
+

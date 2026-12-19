@@ -41,7 +41,22 @@ function stage(target) {
       fs.mkdirSync(path.dirname(output), { recursive: true });
       fs.copyFileSync(input, output, fs.constants.COPYFILE_EXCL);
     }
-    fs.writeFileSync(path.join(destination, '.nojekyll'), '', { flag: 'wx' });
+  
+    const patch=(asset,needle,replacement)=>{
+      const output=path.join(destination,asset), original=fs.readFileSync(output,'utf8');
+      if(original.split(needle).length!==2)throw new Error('iPhone overlay anchor missing or duplicated in '+asset);
+      fs.writeFileSync(output,original.replace(needle,()=>replacement));
+    };
+    for(const asset of ['gold-portfolio.mjs','gold-portfolio.css']){
+      fs.copyFileSync(path.join(__dirname,asset),path.join(destination,asset),fs.constants.COPYFILE_EXCL);
+    }
+    const fragment=fs.readFileSync(path.join(__dirname,'gold-portfolio.html'),'utf8');
+    patch('index.html','<div class="footer">',fragment+'<div class="footer">');
+    patch('index.html','</head>','<link rel="stylesheet" href="./gold-portfolio.css"></head>');
+    patch('index.html','</body>','<script type="module" src="./gold-portfolio.mjs"></script></body>');
+    patch('sw.js',"const VERSION = 'v1-ios-foundation';","const VERSION = 'v2-ios-portfolio';");
+    patch('sw.js',"new Set(['index.html'","new Set(['gold-portfolio.css','gold-portfolio.mjs','index.html'");
+  fs.writeFileSync(path.join(destination, '.nojekyll'), '', { flag: 'wx' });
   } catch (error) {
     fs.rmSync(destination, { recursive: true, force: true });
     throw error;
@@ -51,3 +66,4 @@ function stage(target) {
 
 try { process.stdout.write(stage(process.argv[2]) + '\n'); }
 catch (error) { process.stderr.write(error.message + '\n'); process.exitCode = 1; }
+
