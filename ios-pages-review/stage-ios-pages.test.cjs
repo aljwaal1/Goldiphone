@@ -43,13 +43,17 @@ test('stages the iOS PWA and serves its exact local assets under a subpath', asy
   assert.match(html, /<html[^>]*\blang="ar"/i);
   assert.match(html, /rel="manifest"/);
   assert.equal((await fetch(new URL('../', start))).status, 404);
+  assert.match(html, /data-explapp-reminder\s+data-reminder-title="[^"]+"/);
+  assert.match(html, /<link[^>]+href="\.\/explapp-reminders\.css"/);
+  assert.match(html, /<script[^>]+src="\.\/explapp-reminders\.js"[^>]*><\/script>/);
 
   const worker = fs.readFileSync(path.join(dest, 'sw.js'), 'utf8');
-  assert.match(worker, /v3-ios-portfolio-edit/);
+  assert.match(worker, /v4-ios-portfolio-reminders/);
   assert.match(html, /id="gold-pf"/);
   const cacheArray = worker.match(/const (?:CORE|ASSETS)\s*=\s*(?:new Set\()?\[([^\]]*)\]/);
   assert.ok(cacheArray, 'precached assets can be enumerated');
   const cached = [...cacheArray[1].matchAll(/['"]([^'"]+)['"]/g)].map(match => match[1]);
+  for (const file of ['explapp-reminders.js', 'explapp-reminders.css']) assert.ok(cached.includes(file), file + ' must work offline');
   const manifestURL = new URL('manifest.webmanifest', start);
   const manifest = await (await fetch(manifestURL)).json();
   assert.equal(new URL(manifest.scope, manifestURL).href, start);
@@ -61,7 +65,7 @@ test('stages the iOS PWA and serves its exact local assets under a subpath', asy
     assert.equal(res.status, 200, local);
     const returned = Buffer.from(await res.arrayBuffer());
     assert.deepEqual(returned, fs.readFileSync(path.join(dest, local)), local);
-    if (!local.startsWith('gold-portfolio.') && local !== 'index.html' && local !== 'sw.js')
+    if (!local.startsWith('gold-portfolio.') && !local.startsWith('explapp-reminders.') && local !== 'index.html' && local !== 'sw.js')
       assert.deepEqual(returned, fs.readFileSync(path.join(source, local)), local);
   }
   for (const local of forbidden) assert.equal((await fetch(new URL(local, start))).status, 404, local);

@@ -47,15 +47,15 @@ function stage(target) {
       if(original.split(needle).length!==2)throw new Error('iPhone overlay anchor missing or duplicated in '+asset);
       fs.writeFileSync(output,original.replace(needle,()=>replacement));
     };
-    for(const asset of ['gold-portfolio.mjs','gold-portfolio.css']){
+    for(const asset of ['gold-portfolio.mjs','gold-portfolio.css','explapp-reminders.js','explapp-reminders.css']){
       fs.copyFileSync(path.join(__dirname,asset),path.join(destination,asset),fs.constants.COPYFILE_EXCL);
     }
     const fragment=fs.readFileSync(path.join(__dirname,'gold-portfolio.html'),'utf8');
     patch('index.html','<div class="footer">',fragment+'<div class="footer">');
-    patch('index.html','</head>','<link rel="stylesheet" href="./gold-portfolio.css"></head>');
-    patch('index.html','</body>','<script type="module" src="./gold-portfolio.mjs"></script></body>');
-    patch('sw.js',"const VERSION = 'v1-ios-foundation';","const VERSION = 'v3-ios-portfolio-edit';");
-    patch('sw.js',"new Set(['index.html'","new Set(['gold-portfolio.css','gold-portfolio.mjs','index.html'");
+    patch('index.html','</head>','<link rel="stylesheet" href="./gold-portfolio.css"><link rel="stylesheet" href="./explapp-reminders.css"></head>');
+    patch('index.html','</body>','<script type="module" src="./gold-portfolio.mjs"></script><script defer src="./explapp-reminders.js"></script></body>');
+    patch('sw.js',"const VERSION = 'v1-ios-foundation';","const VERSION = 'v4-ios-portfolio-reminders';");
+    patch('sw.js',"new Set(['index.html'","new Set(['gold-portfolio.css','gold-portfolio.mjs','explapp-reminders.css','explapp-reminders.js','index.html'");
   fs.writeFileSync(path.join(destination, '.nojekyll'), '', { flag: 'wx' });
   } catch (error) {
     fs.rmSync(destination, { recursive: true, force: true });
